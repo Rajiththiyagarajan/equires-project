@@ -1,0 +1,829 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>First Street</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (() => {
+            const navEntry = performance.getEntriesByType("navigation")[0];
+            const navType = navEntry ? navEntry.type : "navigate";
+            const isReload = navType === "reload";
+            const hasReferrer = !!document.referrer;
+
+            let isSameSiteReferrer = false;
+            if (hasReferrer) {
+                const refUrl = new URL(document.referrer, window.location.href);
+                isSameSiteReferrer = window.location.protocol === "file:"
+                    ? refUrl.protocol === "file:"
+                    : refUrl.origin === window.location.origin;
+            }
+
+            const shouldShowLoader = isReload || !hasReferrer || !isSameSiteReferrer;
+            if (shouldShowLoader) {
+                document.documentElement.classList.add("site-loading-init");
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="global-performance.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="icon" type="image/png" href="logo2.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+
+    <script defer src="global-performance.js"></script>
+</head>
+
+<body>
+
+
+    <!--Navbar  -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <div class="logo">
+                <a href="index.html">
+                    <img src="newlogo.png" alt="Replace Health Logo">
+                </a>
+            </div>
+
+
+
+            <nav class="menu desktop-menu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <li class="dropdown">
+                    <a href="">Services <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="Asset.html">Asset Management,</a></li>
+                        <li><a href="Wealth.html">Strategic Consulting</a></li>
+                        <li><a href="Banking.html">Investment Banking</a></li>
+                    </ul>
+                </li>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+            <div class="actions desktop-actions">
+                <a href="tel:0987654321" class="btn-primary phone-btn">
+                    <i class="fa-solid fa-phone"></i>
+                    9187210271
+                </a>
+            </div>
+
+
+
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+
+        <div class="mobile-menu" id="mobileMenu">
+
+            <div class="mobile-menu-header">
+                <div class="logo">
+                    <img src="newlogo.png" alt="Replace Health Logo">
+                </div>
+                <button class="close-btn" id="closeMenu">
+                    &times;
+                </button>
+            </div>
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <div class="nav-item dropdown">
+                <a href="" class="dropdown-toggle">
+                    Services <span class="arrow">&#9662;</span>
+                </a>
+
+                <ul class="dropdown-menu">
+                    <li><a href="Asset.html">Asset Management,</a></li>
+                    <li><a href="Wealth.html">Strategic Consulting</a></li>
+                    <li><a href="Banking.html">Investment Banking</a></li>
+                </ul>
+            </div>
+            <a href="contact.html">Contact Us</a>
+
+
+
+            <a href="tel:0987654321" class="btn-primary phone-btn">
+                <i class="fa-solid fa-phone"></i>
+                9187210271
+            </a>
+
+
+        </div>
+
+    </header>
+    <script>
+        document.querySelector('.dropdown-toggle').addEventListener('click', function (e) {
+            if (window.innerWidth < 768) {
+                e.preventDefault();
+                this.parentElement.classList.toggle('open');
+            }
+        });
+    </script>
+    <script>
+        const toggleBtn = document.getElementById("menuToggle");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const closeBtn = document.getElementById("closeMenu");
+
+        toggleBtn.addEventListener("click", () => {
+            toggleBtn.classList.toggle("active");
+            mobileMenu.classList.toggle("active");
+        });
+
+        closeBtn.addEventListener("click", () => {
+            toggleBtn.classList.remove("active");
+            mobileMenu.classList.remove("active");
+        });
+    </script>
+    <!--Navbar  -->
+
+    <!--Hero silder  -->
+    <section class="hero-slider">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="hero-video.mp4" type="video/mp4">
+        </video>
+        <div class="overlay"></div>
+        <div class="content">
+            <h1 class="animated-text hero-typewriter" id="heroTypewriter"></h1>
+        </div>
+    </section>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const heroTypewriter = document.getElementById("heroTypewriter");
+            if (!heroTypewriter) return;
+
+            const phrases = [
+                "ASSET MANAGEMENT",
+                "STRATEGIC CONSULTING",
+                "INVESTMENT BANKING"
+            ];
+
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            const typeSpeed = 110;
+            const deleteSpeed = 60;
+            const holdDelay = 1500;
+
+            const runTypewriter = () => {
+                const currentPhrase = phrases[phraseIndex];
+
+                if (!isDeleting) {
+                    charIndex += 1;
+                    heroTypewriter.textContent = currentPhrase.slice(0, charIndex);
+
+                    if (charIndex === currentPhrase.length) {
+                        isDeleting = true;
+                        setTimeout(runTypewriter, holdDelay);
+                        return;
+                    }
+
+                    setTimeout(runTypewriter, typeSpeed);
+                    return;
+                }
+
+                charIndex -= 1;
+                heroTypewriter.textContent = currentPhrase.slice(0, charIndex);
+
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                }
+
+                setTimeout(runTypewriter, deleteSpeed);
+            };
+
+            runTypewriter();
+        });
+    </script>
+    <!--Hero slider  -->
+
+    <!-- Section  -->
+    <section data-aos="fade-up" class="section-container" id="sectionabout">
+
+        <p class="opportunity-tag">The First Street </p>
+        <h2 data-aos="fade-right">Advantage</h2>
+
+        <p class="section-intro">
+            At First Street, safeguarding your confidence in your real estate investments is at the heart of everything
+            we do. Our commitment is to provide you with secure, reliable solutions that ensure your peace of mind in
+            every property transaction and management decision.
+
+        </p>
+
+        <p class="section-intro">
+            With over two decades of experience pioneering asset management in the real estate sector, we provide
+            tailored solutions for a discerning clientele. Whether you're seeking specialized services such as wealth
+            management, estate planning, investment banking, transaction advisory, or development management, our
+            research-driven approach guarantees prompt, insightful solutions that add significant business value.
+
+        </p>
+
+        <!-- KEY HIGHLIGHTS -->
+        <div class="highlights-wrapper">
+
+            <article class="highlight-card">
+                <div class="adv-icon" aria-hidden="true">
+                    <span class="metric-top">US$</span>
+                    <span class="metric-main">
+                        <span class="count" data-target="10">0</span>
+                        <small>Bn</small>
+                    </span>
+                </div>
+                <p class="highlight-copy">
+                    To build Real Estate <strong>Investment Banking</strong> practice to service the US$ 10 billion
+                    equivalent of Asset Monetisation opportunity in South India.
+                </p>
+            </article>
+
+            <article class="highlight-card">
+                <div class="adv-icon" aria-hidden="true">
+                    <span class="metric-main">
+                        <span class="count" data-target="100">0</span>
+                    </span>
+                    <span class="metric-sub">Mn sq.ft</span>
+                </div>
+                <p class="highlight-copy">
+                    To build Real Estate <strong>Asset Management</strong> service to offer consolidated Asset
+                    Management Services to commercial buildings, vastly superior to stand-alone services provided by
+                    IPCs.
+                </p>
+            </article>
+
+            <article class="highlight-card">
+                <div class="adv-icon" aria-hidden="true">
+                    <span class="metric-main metric-main--small">
+                        <span class="metric-prefix">&gt;</span>
+                        <span class="count" data-target="0.50" data-decimals="2">0</span>
+                    </span>
+                    <span class="metric-sub">Mn sq.ft assets</span>
+                </div>
+                <p class="highlight-copy">
+                    To be a full service <strong>Development Manager</strong> to provide professional development
+                    management support to families and emerging developers.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            /* ===============================
+               COUNTER ANIMATION OBSERVER
+            =============================== */
+
+            const counters = document.querySelectorAll('.count');
+
+            function animateCounter(counter) {
+                const target = +counter.getAttribute('data-target');
+                const decimals = Number(counter.getAttribute('data-decimals'));
+                const precision = Number.isFinite(decimals) ? decimals : (target % 1 !== 0 ? 1 : 0);
+                let current = 0;
+
+                counter.innerText = "0";
+
+                const updateCounter = () => {
+                    const increment = target / 80;
+                    current += increment;
+
+                    if (current < target) {
+                        counter.innerText = precision > 0
+                            ? current.toFixed(precision)
+                            : Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = precision > 0
+                            ? target.toFixed(precision)
+                            : target;
+                    }
+                };
+
+                updateCounter();
+            }
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.5
+            });
+
+            counters.forEach(counter => counterObserver.observe(counter));
+
+
+            /* ===============================
+               REVEAL-UP ANIMATION OBSERVER
+            =============================== */
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                    } else {
+                        entry.target.classList.remove("active");
+                    }
+                });
+            }, {
+                threshold: 0.2
+            });
+
+            document.querySelectorAll(".reveal-up").forEach(el => {
+                revealObserver.observe(el);
+            });
+
+        });
+    </script>
+    <!--  -->
+
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-brand">
+                <img src="logo2.jpeg" alt="First Street logo">
+                <div class="about-brand-text">
+                    <p>First Street</p>
+                    <h2>Our Expertise</h2>
+                </div>
+            </div>
+            <p class="about-intro">
+                To successfully operate and expand your business, you need capital and strategic partners. That is
+                where we step in to elevate your business to the next level.
+            </p>
+            <div class="expertise-grid">
+                <article class="expertise-card">
+                    <img class="expertise-bg" src="header.jpg" alt="Commercial real estate">
+                    <div class="expertise-overlay">
+                        <div class="expertise-head">
+                            <h3>OFFICE BUILDING</h3>
+                            <!-- <span aria-hidden="true">&#8594;</span> -->
+                        </div>
+                        <p class="expertise-content">
+                            1 million sq.ft Built to Suit IT Office campus.
+                            Multi-tenanted office building. Managing 4 mio sq.ft currently. </p>
+                    </div>
+                </article>
+                <article class="expertise-card">
+                    <img class="expertise-bg" src="day-office-travel-agency.jpg" alt="Cloud kitchen operations">
+                    <div class="expertise-overlay">
+                        <div class="expertise-head">
+                            <h3>RESIDENTIAL</h3>
+                            <!-- <span aria-hidden="true">&#8594;</span> -->
+                        </div>
+                        <p class="expertise-content">
+                            Acquired, completed and handed over 3 mio sq.ft+.
+                            Designed, built, sold and delivered apartments & villas. </p>
+                    </div>
+                </article>
+                <article class="expertise-card expertise-card--tall">
+                    <img class="expertise-bg" src="wealth.jpg" alt="Residential communities">
+                    <div class="expertise-overlay">
+                        <div class="expertise-head">
+                            <h3>INVESTMENT BANKING</h3>
+                            <!-- <span aria-hidden="true">&#8594;</span> -->
+                        </div>
+                        <p class="expertise-content">
+                            Sole transaction advisor for over USD 700 million debt finance and asset advisory
+                            transactions. </p>
+                    </div>
+                </article>
+                <article class="expertise-card">
+                    <img class="expertise-bg" src="head.jpeg" alt="Labour accommodation facilities">
+                    <div class="expertise-overlay">
+                        <div class="expertise-head">
+                            <h3>INSTITUTIONAL</h3>
+                            <!-- <span aria-hidden="true">&#8594;</span> -->
+                        </div>
+                        <p class="expertise-content">
+                            Design-build HDFC School Bangalore.
+                            BTS schools for leading institutions across locations. </p>
+                    </div>
+                </article>
+                <article class="expertise-card">
+                    <img class="expertise-bg" src="invest.jpg" alt="Industrial logistics centers">
+                    <div class="expertise-overlay">
+                        <div class="expertise-head">
+                            <h3>ASSET MANAGEMENT</h3>
+                            <!-- <span aria-hidden="true">&#8594;</span> -->
+                        </div>
+                        <p class="expertise-content">
+                            Experience in office & retail leasing.
+                            Operated Facility & Project Management business for 3+ mio sq.ft. </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    <script>
+        const cards = document.querySelectorAll(".scroll-card");
+        let scrollTicking = false;
+
+        function onScroll() {
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const winH = window.innerHeight;
+
+                let progress = 1 - rect.top / winH;
+                progress = Math.min(Math.max(progress, 0), 1);
+
+                const isLeft = card.classList.contains("scroll-left");
+                const direction = isLeft ? -1 : 1;
+                const distance = 140;
+
+                card.style.transform =
+                    `translateX(${direction * distance * (1 - progress)}px) scale(${0.96 + progress * 0.04})`;
+
+                card.style.opacity = progress;
+            });
+        }
+
+        function requestScrollAnimation() {
+            if (scrollTicking) {
+                return;
+            }
+
+            scrollTicking = true;
+            requestAnimationFrame(() => {
+                onScroll();
+                scrollTicking = false;
+            });
+        }
+
+        if (cards.length) {
+            window.addEventListener("scroll", requestScrollAnimation, { passive: true });
+            onScroll();
+        }
+    </script>
+
+    <!-- key milestones -->
+    <section data-aos="fade-up" class="key-milestones">
+        <h2 data-aos="fade-right" class="milestone-title">Key Milestones</h2>
+
+        <div class="milestone-wrapper">
+
+            <div class="milestone-item pink">
+                <div class="milestone-icon">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <h3><span class="counter" data-target="4000000">0</span> Sq.ft</h3>
+                <p>Core Asset Acquisition Advisory</p>
+            </div>
+
+            <div class="milestone-item yellow">
+                <div class="milestone-icon">
+                    <i class="fa-solid fa-city"></i>
+                </div>
+                <h3><span class="counter" data-target="4000000">0</span> Sq.ft</h3>
+                <p>Commercial Office Assets Under Management</p>
+            </div>
+
+            <div class="milestone-item green">
+                <div class="milestone-icon">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3><span class="counter" data-target="1500000">0</span> Sq.ft</h3>
+                <p>Commercial Office Space Leased</p>
+            </div>
+
+            <div class="milestone-item purple">
+                <div class="milestone-icon">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <h3><span class="counter" data-target="120">0</span> Acres</h3>
+                <p>Turnkey Acquisition of Prime Residential Land</p>
+            </div>
+
+            <div class="milestone-item orange">
+                <div class="milestone-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h3><span class="counter" data-target="11">0</span> Locations</h3>
+                <p>Rapid Scaling Advisory in 3 Months</p>
+            </div>
+
+        </div>
+    </section>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        const counters = document.querySelectorAll('.counter');
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.dataset.target;
+                    let current = 0;
+                    const inc = target / 120;
+
+                    function update() {
+                        current += inc;
+                        if (current < target) {
+                            counter.innerText = Math.ceil(current).toLocaleString();
+                            requestAnimationFrame(update);
+                        } else {
+                            counter.innerText = target.toLocaleString();
+                        }
+                    }
+                    update();
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.6 });
+
+        counters.forEach(c => observer.observe(c));
+    </script>
+
+    <!--  -->
+    <!-- <section class="workflow-section">
+        <div class="workflow-container">
+
+            <div class="workflow-header">
+                <h2>Our Workflow.</h2>
+                <p>
+                    To get startup and grow properly, you need money and the right partners,
+                    where we come to take your business to the next level with the right financing.
+                </p>
+            </div>
+
+            <div class="workflow-item">
+                <div class="workflow-image">
+                    <img src="g1.jpeg" alt="">
+                </div>
+
+                <div class="workflow-content">
+                    <span class="step-number">01</span>
+                    <h3> 4 Million Sq.ft
+                    </h3>
+                    <p>
+                        Core Asset Acquisition Advisory
+
+                    </p>
+                </div>
+            </div>
+
+            <div class="workflow-item reverse">
+                <div class="workflow-content">
+                    <span class="step-number">02</span>
+                    <h3>4 Million Sq.ft
+                    </h3>
+                    <p>
+                        Commercial Office Assets Under Management
+                    </p>
+                </div>
+
+                <div class="workflow-image">
+                    <img src="g2.jpeg" alt="">
+                </div>
+            </div>
+
+            <div class="workflow-item">
+                <div class="workflow-image">
+                    <img src="g3.jpeg" alt="">
+                </div>
+
+                <div class="workflow-content">
+                    <span class="step-number">03</span>
+                    <h3>1.5 Million Sq.ft
+                    </h3>
+                    <p>
+                        Commercial Office Space Leased
+                    </p>
+                </div>
+            </div>
+
+
+            
+        </div>
+    </section> -->
+
+    <!-- Team section -->
+    <section data-aos="fade-up" class="team-section">
+        <div class="team-container">
+
+            <div class="team-header">
+                <h2 data-aos="fade-right">Our Team</h2>
+                <p>
+                    Our leadership team, distinguished by excellence, is guided by core values of client focus,
+                    integrity, and trust.
+                </p>
+            </div>
+
+            <div class="team-grid" style="text-align: center;">
+
+
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="Madhu Lal.jpg.jpeg">
+                    </div>
+                    <h4>Madhu Menon </h4>
+                    <span>Director - Asset Management</span>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="profil.jfif">
+                    </div>
+                    <h4>Alex Joy
+                    </h4>
+                    <span> Director - Investment Banking
+                    </span>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="Anthony.jpg.jpeg">
+                    </div>
+                    <h4>Antthony Ravidran </h4>
+                    <span>Executive Director - Corporate Real Estate
+                    </span>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="profil.jfif">
+                    </div>
+                    <h4>Shyam S Menon
+                    </h4>
+                    <span>Director - Development Management
+
+                    </span>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="profil.jfif">
+                    </div>
+                    <h4>Sudheer Kumar Diwan
+                    </h4>
+                    <span> Director - Finance
+                    </span>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="profil.jfif">
+                    </div>
+                    <h4>Yogesh Dagar</h4>
+                    <span>Director - Business Development</span>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="Saranjith.jpg.jpeg">
+                    </div>
+                    <h4>Saranjeeth</h4>
+                    <span>&nbsp;</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!--why choose us  -->
+    <section class="whyus-section">
+
+        <!-- HEADING -->
+        <div class="whyus-heading">
+            <h2 data-aos="fade-right">WHY CHOOSE US?</h2>
+        </div>
+
+        <!-- BACKGROUND STRIP -->
+        <div class="whyus-bg">
+            <div class="whyus-items">
+
+                <div class="whyus-box highlight">
+                    <div class="whyus-icon">&#127942;</div>
+                    <h3>Certified Investment</h3>
+                    <p>
+                        Our certified investments are supported by comprehensive data and rigorous analysis, ensuring
+                        transparency and reliable growth. Trust in our data-driven approach to secure your financial
+                        future.
+                    </p>
+                </div>
+
+                <div class="whyus-box">
+                    <div class="whyus-icon">&#127760;</div>
+                    <h3>Trusted Clients</h3>
+                    <p>
+                        We are proud to serve a diverse portfolio of trusted clients who rely on our expertise and
+                        commitment to excellence. Their satisfaction drives our continuous pursuit of innovation and
+                        quality.
+                    </p>
+                </div>
+
+                <div class="whyus-box">
+                    <div class="whyus-icon">&#128101;</div>
+                    <h3>Professional Team</h3>
+                    <p>
+                        Our dedicated team of experts collaborates seamlessly to deliver innovative solutions and
+                        exceptional results. Committed to excellence, we drive success for our clients with integrity
+                        and expertise.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+    <!--  -->
+
+    <!-- Contact Section -->
+    <section data-aos="fade-up" id="contact" class="contact-section">
+        <div class="container">
+
+            <!-- Location / Info (TOP) -->
+            <!-- Location Map Section -->
+
+
+            <h2 data-aos="fade-right" class="contact-heading">Connect with Us</h2>
+
+            <section class="location-section">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3888.0105575623115!2d77.60798267507643!3d12.97117608734418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTLCsDU4JzE2LjIiTiA3N8KwMzYnMzguMCJF!5e0!3m2!1sen!2sin!4v1770024635902!5m2!1sen!2sin"
+                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+
+
+            </section>
+
+
+            <!-- Heading -->
+
+            <!-- Contact Form -->
+            <form id="contactForm" class="contact-form">
+                <div class="form-grid">
+                    <input type="text" placeholder="Name" required />
+                    <input type="email" placeholder="Email" required />
+                    <input type="tel" placeholder="Phone" required />
+                    <select required>
+                        <option value="" disabled selected>Services Looking For</option>
+                        <option value="farmhouse-1">Asset Management</option>
+                        <option value="farmhouse-2">Strategic Consulting </option>
+                        <option value="farmhouse-3">Investment Banking</option>
+                        <!-- <option value="farmhouse-4">Development Management</option> -->
+                    </select>
+                </div>
+
+                <textarea placeholder="Message" rows="5" required></textarea>
+
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">SUBMIT</button>
+                </div>
+            </form>
+
+
+
+        </div>
+    </section>
+    <!--  -->
+    <section class="fo-white-space"></section>
+
+    <!-- <section class="fo-cta-section">
+        <div class="fo-cta-box">
+            <div class="fo-cta-content">
+                <div class="fo-cta-text">
+                    <h2>Connect with an<br />Expert</h2>
+                    <p>Personalized investment strategies from leading experts</p>
+                </div>
+                <button class="fo-cta-btn">Schedule Meeting</button>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Footer -->
+    <footer class="footer-bottom">
+        <div class="footer-bottom-container">
+            <!-- <p class="footer-left">
+                Finance & Investment WordPress Theme. Powered by <span>Gutenvese Blocks Addons</span>.
+            </p> -->
+
+            <p class="footer-right">
+                © Copyright FIRSTSTREET 2026. All rights reserved. </p>
+        </div>
+    </footer>
+    <!--  -->
+    <script>
+        AOS.init();
+    </script>
+
+
+</body>
+
+</html>

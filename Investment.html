@@ -1,0 +1,703 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="global-performance.css">
+<title>Contact Us</title>
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@24,300,0"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/png" href="logo2.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, sans-serif;
+            background: #f5f7fa;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            height: 80px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-content {
+            max-width: 1300px;
+            margin: auto;
+            width: 100%;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        /* DESKTOP MENU */
+        .menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        
+
+        .menu a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+        }
+
+        .menu a:hover {
+            color: #086B95;
+        }
+
+        /* PHONE BTN */
+        .btn-primary {
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: #fff;
+            color: #086B95;
+            text-decoration: none
+        }
+
+        /* DROPDOWN */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            min-width: 200px;
+            list-style: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+            display: none;
+            z-index: 999;
+        }
+
+
+
+        /* =========================
+   EXPERTISE SECTION
+========================= */
+
+.expertise-section {
+    padding: 90px 8%;
+    background: #ffffff;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.4, 0, .2, 1);
+}
+
+.expertise-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.expertise-header {
+    max-width: 900px;
+    margin-bottom: 60px;
+}
+
+.expertise-header h2 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #0b3c5d;
+    margin-bottom: 12px;
+}
+
+.expertise-header p {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* =========================
+   CARDS GRID
+========================= */
+
+.expertise-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    background: #fff;
+    transform: translateY(40px);
+    opacity: 0;
+    transition:
+        transform 0.6s cubic-bezier(.4, 0, .2, 1),
+        opacity 0.6s ease,
+        box-shadow 0.4s ease;
+}
+
+/* Show animation */
+.expertise-section.show .card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger effect */
+.expertise-section.show .card-1 {
+    transition-delay: 0.1s;
+}
+.expertise-section.show .card-2 {
+    transition-delay: 0.25s;
+}
+.expertise-section.show .card-3 {
+    transition-delay: 0.4s;
+}
+
+/* Image */
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================
+   CARD BODY
+========================= */
+
+.card-body {
+    padding: 28px;
+}
+
+.card-body h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.card-body p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Variants */
+
+.card-body.dark {
+    background: #0b3c5d;
+    color: #ffffff;
+}
+
+.card-body.dark p {
+    color: #dbe7f0;
+}
+
+.card-body.teal {
+    background: #eaf7f6;
+    color: #0b3c5d;
+}
+
+/* =========================
+   HOVER EFFECT
+========================= */
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 26px 60px rgba(11, 60, 93, 0.25);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 992px) {
+    .expertise-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .expertise-header h2 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 576px) {
+    .expertise-section {
+        padding: 70px 6%;
+    }
+
+    .expertise-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .expertise-header h2 {
+        font-size: 28px;
+    }
+
+    .card img {
+        height: 200px;
+    }
+}
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 16px;
+            color: #333;
+        }
+
+
+
+
+        .dropdown-menu a:hover {
+            background: #eaf6ff;
+            color: #086B95;
+        }
+
+        /* MOBILE TOGGLE */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: #333;
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            padding: 90px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            transform: translateY(-100%);
+            transition: .4s;
+            overflow-y: auto;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            transform: translateY(0);
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: #111;
+            font-size: 20px;
+        }
+
+        /* MOBILE HEADER */
+        .mobile-menu-header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            font-size: 28px;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        /* MOBILE DROPDOWN */
+        .mobile-dropdown .dropdown-menu {
+            position: static;
+            box-shadow: none;
+            background: none;
+            padding-left: 20px;
+            display: none;
+        }
+
+        .mobile-dropdown.open .dropdown-menu {
+            display: block;
+        }
+
+
+
+        @media (max-width: 768px) {
+            .logo img {
+                height: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .menu,
+            .desktop-actions {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+        }
+
+
+
+
+
+        /*  */
+
+        /* FOOTER */
+        .footer-bottom {
+            background: #086B95;
+            padding: 20px;
+        }
+
+        .footer-bottom-container {
+            text-align: center;
+            color: #fff;
+        }
+    </style>
+    <script defer src="global-performance.js"></script>
+</head>
+
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-content">
+
+            <div class="logo">
+                <a href="index.html">
+                    <img src="newlogo.png" alt="Replace Health Logo">
+                </a>
+            </div>
+
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+
+                <li class="dropdown">
+                    <a href="">Services <span class="arrow">&#9662;</span></a>
+                   <ul class="dropdown-menu">
+                        <li><a href="Asset.html">Asset Management,</a></li>
+                        <li><a href="Wealth.html">Strategic Consulting</a></li>
+                        <li><a href="Banking.html">Investment Banking</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+
+            <a href="tel:0987654321" class="btn-primary desktop-actions">
+                <i class="fa-solid fa-phone"></i> 9187210271
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">
+                <span></span><span></span><span></span>
+            </button>
+
+        </div>
+
+        <!-- MOBILE MENU -->
+        <div class="mobile-menu" id="mobileMenu">
+
+            <div class="mobile-menu-header">
+                <img src="newlogo.png" height="35">
+                <button class="close-btn" id="closeMenu">&times;</button>
+            </div>
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+
+            <div class="mobile-dropdown">
+                <a href="javascript:void(0)" id="mobileServiceBtn">Services <span class="arrow">&#9662;</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="Asset.html">Asset Management</a></li>
+                    <li><a href="Wealth.html">Strategic Consulting</a></li>
+                    <li><a href="Banking.html">Investment Banking</a></li>
+                </ul>
+            </div>
+
+            <a href="contact.html">Contact Us</a>
+
+            <a href="tel:0987654321" class="btn-primary">
+                <i class="fa-solid fa-phone"></i> 9187210271
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!--  -->
+
+
+     <section class="expertise-section">
+        <div class="expertise-header">
+            <div>
+                <h2>Why Invest With FIRSTSTREET?</h2>
+                <p>
+                    Trusted expertise and data-backed strategies for your financial growth.
+                </p>
+            </div>
+        </div>
+
+        <div class="expertise-cards">
+            <div class="card card-1">
+                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216" alt="Trusted Investor" />
+                <div class="card-body dark">
+                    <h3>Trusted by Investor</h3>
+                    <p>
+                        Join a growing community of investors trusting our expertise and proven results.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card-2">
+                <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df" alt="Invest With Confidence" />
+                <div class="card-body teal">
+                    <h3>Invest With Confidence</h3>
+                    <p>
+                        Our certified investments, backed by data and analysis, ensure transparent and reliable growth.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card-3">
+                <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7" alt="Secure Platform" />
+                <div class="card-body teal">
+                    <h3>Secure Platform</h3>
+                    <p>
+                        Our expert team is dedicated to guiding you toward your financial goals every step of the way.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+     <section class="expertise-section   ">
+        <div class="expertise-header">
+            <div>
+                <h2>Why Invest With FIRSTSTREET?</h2>
+                <p>
+                    Trusted expertise and data-backed strategies for your financial growth.
+                </p>
+            </div>
+        </div>
+
+        <div  data-aos="fade-right" class="expertise-cards">
+            <div class="card card-1">
+                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216" alt="Trusted Investor" />
+                <div class="card-body dark">
+                    <h3>Trusted by Investor</h3>
+                    <p>
+                        Join a growing community of investors trusting our expertise and proven results.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card-2">
+                <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df" alt="Invest With Confidence" />
+                <div class="card-body teal">
+                    <h3>Invest With Confidence</h3>
+                    <p>
+                        Our certified investments, backed by data and analysis, ensure transparent and reliable growth.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card-3">
+                <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7" alt="Secure Platform" />
+                <div class="card-body teal">
+                    <h3>Secure Platform</h3>
+                    <p>
+                        Our expert team is dedicated to guiding you toward your financial goals every step of the way.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+     <section class="expertise-section">
+        <div class="expertise-header">
+            <div>
+                <h2>Why Invest With FIRSTSTREET?</h2>
+                <p>
+                    Trusted expertise and data-backed strategies for your financial growth.
+                </p>
+            </div>
+        </div>
+
+        <div class="expertise-cards">
+            <div class="card card-1">
+                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216" alt="Trusted Investor" />
+                <div class="card-body dark">
+                    <h3>Trusted by Investor</h3>
+                    <p>
+                        Join a growing community of investors trusting our expertise and proven results.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card-2">
+                <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df" alt="Invest With Confidence" />
+                <div class="card-body teal">
+                    <h3>Invest With Confidence</h3>
+                    <p>
+                        Our certified investments, backed by data and analysis, ensure transparent and reliable growth.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card-3">
+                <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7" alt="Secure Platform" />
+                <div class="card-body teal">
+                    <h3>Secure Platform</h3>
+                    <p>
+                        Our expert team is dedicated to guiding you toward your financial goals every step of the way.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const sections = document.querySelectorAll(
+            '.counter-section, .expertise-section'
+        );
+
+        const counters = document.querySelectorAll('.counter');
+        let countersStarted = false;
+
+        const sectionObserver = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+
+                        if (
+                            entry.target.classList.contains('counter-section') &&
+                            !countersStarted
+                        ) {
+                            startCounters();
+                            countersStarted = true;
+                        }
+                    }
+                });
+            },
+            { threshold: 0.3 }
+        );
+
+        sections.forEach(section => sectionObserver.observe(section));
+
+        function startCounters() {
+            counters.forEach(counter => {
+                const target = +counter.dataset.target;
+                const duration = 1200;
+                const startTime = performance.now();
+
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+
+                    counter.innerText = Math.floor(progress * target);
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target;
+                    }
+                }
+
+                requestAnimationFrame(update);
+            });
+        }
+    </script>
+   
+
+       
+<footer class="footer-bottom" data-aos="fade-up">
+    <div class="footer-bottom-container">
+© Copyright FIRSTSTREET 2026. All rights reserved.
+    </div>
+</footer>
+
+        <script>
+            const toggle = document.getElementById("menuToggle");
+            const mobileMenu = document.getElementById("mobileMenu");
+            const closeMenu = document.getElementById("closeMenu");
+            const serviceBtn = document.getElementById("mobileServiceBtn");
+
+            toggle.onclick = () => mobileMenu.classList.add("active");
+            closeMenu.onclick = () => mobileMenu.classList.remove("active");
+
+            serviceBtn.onclick = () => {
+                serviceBtn.parentElement.classList.toggle("open");
+            };
+        </script>
+
+
+<script>
+  AOS.init({
+    duration: 1000,   // animation duration
+    once: true,       // animate only once
+    easing: 'ease-in-out'
+  });
+</script>
+
+
+</body>
+
+</html>
+
+
+
